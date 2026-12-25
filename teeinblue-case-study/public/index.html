@@ -23,15 +23,20 @@ a{color:#1542B7}a:hover{color:#121B34}
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#F6F6F4}
-.frame{width:1440px;margin:0 auto}
+.frame{width:1440px;margin:0 auto;zoom:var(--z,1)}
+.case-header-wrap .case-header{zoom:var(--z,1)}
 .frame>div{margin:0 auto}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+<script>
+(function(){function f(){var w=document.documentElement.clientWidth||window.innerWidth;var z=Math.min(2,Math.max(.5,w/1440));document.documentElement.style.setProperty('--z',z);}
+f();window.addEventListener('resize',f);document.addEventListener('DOMContentLoaded',f);})();
+</script>
 </head>
 <body>
 <style>
 html{scroll-padding-top:96px}
-#site-header{position:fixed!important;top:0;left:50%!important;right:auto!important;transform:translateX(-50%);width:1440px;box-sizing:border-box;z-index:50!important;transition:padding .25s ease,background-color .25s ease,box-shadow .25s ease}
+#site-header{position:fixed!important;top:0;left:0!important;right:0!important;width:auto;box-sizing:border-box;z-index:50!important;transition:padding .25s ease,background-color .25s ease,box-shadow .25s ease}
 #site-header.is-scrolled{padding-top:14px!important;padding-bottom:14px!important;background:rgba(246,246,244,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(18,27,52,.08)}
 @media (prefers-reduced-motion: reduce){#site-header{transition:none}}
 </style>

@@ -64,16 +64,21 @@ a{color:#1542B7}a:hover{color:#121B34}
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF}
-.frame{width:1440px;margin:0 auto}
+.frame{width:1440px;margin:0 auto;zoom:var(--z,1)}
+.case-header-wrap .case-header{zoom:var(--z,1)}
 .frame>div{margin:0 auto}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+<script>
+(function(){function f(){var w=document.documentElement.clientWidth||window.innerWidth;var z=Math.min(2,Math.max(.5,w/1440));document.documentElement.style.setProperty('--z',z);}
+f();window.addEventListener('resize',f);document.addEventListener('DOMContentLoaded',f);})();
+</script>
 </head>
 <body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 .case-header{position:sticky!important;top:0;left:auto!important;right:auto!important;width:1440px;max-width:100%;margin:0 auto;box-sizing:border-box;z-index:50!important;padding-top:14px!important;padding-bottom:14px!important;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.case-header-wrap{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(18,27,52,.08)}
+.case-header-wrap{font-family:Inter,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(18,27,52,.08)}
 .case-header-wrap .case-header{position:relative!important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 <div class="case-header-wrap"><header style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 28px 80px;" class="case-header">
