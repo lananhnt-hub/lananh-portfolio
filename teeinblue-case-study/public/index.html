@@ -43,6 +43,20 @@ html{scroll-padding-top:96px}
 <script>
 (function(){var h;function u(){h=h||document.getElementById('site-header');if(h)h.classList.toggle('is-scrolled',window.scrollY>8);}
 window.addEventListener('scroll',u,{passive:true});document.addEventListener('DOMContentLoaded',u);})();
+</script><script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-filter]'); if (!b) return;
+  var f = b.getAttribute('data-filter'), shown = 0;
+  document.querySelectorAll('button[data-filter]').forEach(function (x) {
+    var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    x.style.background = on ? '#1542B7' : '#FFFFFF'; x.style.color = on ? '#FFFFFF' : '#262A28';
+    x.style.borderColor = on ? '#1542B7' : 'rgba(18,27,52,.1)';
+  });
+  document.querySelectorAll('a[data-cat]').forEach(function (c) {
+    var show = f === 'all' || c.getAttribute('data-cat') === f; c.style.display = show ? '' : 'none'; if (show) shown++;
+  });
+  var m = document.querySelector('[data-empty]'); if (m) m.hidden = shown > 0;
+});
 </script>
 <div class="frame" id="top">
 <div style="width: 1440px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; color: #5E6475; font-family: Inter,'Helvetica Neue',Arial,sans-serif; font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased">
@@ -70,18 +84,21 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
   <div style="padding: 56px 80px 100px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px;">
       <div><h1 style="margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: #262A28;">Works<span style="color: #1542B7;">.</span></h1><p style="margin: 16px 0 0; max-width: 520px; font-size: 18px; line-height: 28px; color: #5E6475;">Selected projects in UI/UX, branding and visual design.</p></div>
-      <nav aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;"><a href="#" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; background: #1542B7; color: #FFFFFF;">All</a><a href="#" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">UI/UX Design</a><a href="#" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">Social media design</a><a href="#" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">Logofolio</a><a href="#" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">Branding</a></nav>
+      <nav aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;"><button type="button" data-filter="all" aria-pressed="true" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; font-family: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; background: #1542B7; color: #FFFFFF; border: 1px solid #1542B7;">All</button><button type="button" data-filter="ui" aria-pressed="false" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; font-family: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">UI/UX Design</button><button type="button" data-filter="social" aria-pressed="false" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; font-family: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">Social media design</button><button type="button" data-filter="logo" aria-pressed="false" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; font-family: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">Logofolio</button><button type="button" data-filter="brand" aria-pressed="false" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; font-family: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; background: #FFFFFF; color: #262A28; border: 1px solid rgba(18,27,52,.1);">Branding</button></nav>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
-    <a href="/teeinblue" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
-      <img src="/assets/teeinblue-cover.jpg" alt="Teeinblue Design System cover" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; background: #EEF1F8;">
+    
+    <a data-cat="ui" href="/teeinblue" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
+      <img src="/assets/teeinblue-cover-thumb.jpg" alt="Teeinblue Design System cover" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; background: #EEF1F8;">
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">UI/UX Design</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2026</span></div>
         <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: #262A28;">Teeinblue Design System</h2>
         <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">A token-based UI kit and component library for the Teeinblue Shopify app.</p>
       </div>
     </a>
-    <a href="/checkout-landing" aria-label="Open the Checkout landing page case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
+    
+    
+    <a data-cat="ui" href="/checkout-landing" aria-label="Open the Checkout landing page case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
       <img src="/assets/co-landing-hero.jpg" alt="Checkout landing page shown on a MacBook" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; background: #121212;">
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">Website design</span></div>
@@ -89,31 +106,22 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
         <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">A modern refresh of the app portal screens, built on the new design system.</p>
       </div>
     </a>
-    <a href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
-      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #E3E9F7; display: grid; place-items: center; font-size: 13px; color: #1542B7;">Quantity Breaks feature screens</div>
+    
+    
+    <a data-cat="ui" href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #E3E9F7; display: grid; place-items: center; font-size: 13px; color: #1542B7;">Quantity Breaks &amp; Mix and Match feature screens</div>
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">UI/UX Design</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2026</span></div>
-        <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: #262A28;">Volume Pricing · Quantity Breaks</h2>
-        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">A new feature UI for the Qikify Volume Discounts Bundle app.</p>
+        <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: #262A28;">Quantity Breaks &amp; Mix and Match</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">Volume pricing tiers and a mix-and-match bundle builder for the Qikify Volume Discounts Bundle app.</p>
       </div>
     </a>
-    <a href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
-      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #E3E9F7; display: grid; place-items: center; font-size: 13px; color: #1542B7;">Mix and Match feature screens</div>
-      <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">UI/UX Design</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2026</span></div>
-        <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: #262A28;">Multibuy Bundle · Mix &amp; Match</h2>
-        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">A mix-and-match bundle builder for the Qikify Volume Discounts Bundle app.</p>
-      </div>
-    </a>
-    <a href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
-      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #E3E9F7; display: grid; place-items: center; font-size: 13px; color: #1542B7;">Landing page screens</div>
-      <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">UI/UX Design</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2025 – 2026</span></div>
-        <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: #262A28;">Qikify &amp; Teeinblue Landing Pages</h2>
-        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">Landing pages and app websites for two Shopify app brands.</p>
-      </div>
-    </a>
-    <a href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
+    
+    
+    
+    
+    
+    <a data-cat="brand" href="/app-store-listings" aria-label="Open the App Store Listing Screenshots case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
       <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #E3E9F7; display: grid; place-items: center; font-size: 13px; color: #1542B7;">App store screenshots</div>
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">Branding</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2025 – 2026</span></div>
@@ -121,7 +129,9 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
         <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">Shopify App Store screenshots that explain each app at a glance.</p>
       </div>
     </a>
-    <a href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
+    
+    
+    <a data-cat="social" href="#" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06);">
       <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #E3E9F7; display: grid; place-items: center; font-size: 13px; color: #1542B7;">Social post grid</div>
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">Social media design</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2025 – 2026</span></div>
@@ -129,7 +139,9 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
         <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">Social posts and marketing visuals for Qikify and Teeinblue.</p>
       </div>
     </a>
-    <a href="/vietrip" aria-label="Open the Vietrip case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
+    
+    
+    <a data-cat="ui" href="/vietrip" aria-label="Open the Vietrip case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
       <img src="/assets/vietrip-thumb.jpg" alt="Vietrip travel app cover" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; object-position: center; background: #EFECFD;">
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">TRAVEL BOOKING &amp; PLANING MOBILE APP</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2025</span></div>
@@ -137,7 +149,9 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
         <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">An all-in-one travel booking and planning app for exploring Vietnam.</p>
       </div>
     </a>
-    <a href="/popeyes" aria-label="Open the Popeyes Brand Guidelines case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
+    
+    
+    <a data-cat="brand" href="/popeyes" aria-label="Open the Popeyes Brand Guidelines case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
       <img src="/assets/popeyes-thumb.jpg" alt="Popeyes logo on an orange background with fried chicken wings" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; background: #E9731E;">
       <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">Branding</span></div>
@@ -145,6 +159,20 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
         <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">A brand identity guideline for Popeyes fried chicken: logo, colors, type and applications.</p>
       </div>
     </a>
+    
+    
+    <a data-cat="ui" href="/vk-lab" aria-label="Open the VK_lab case study" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid rgba(18,27,52,.08); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 0 rgba(21,66,183,.06); cursor: pointer;">
+      <img src="/assets/new/8e49019a1f.jpg" alt="VK_lab online baking course website cover" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; background: #F3F0E8;">
+      <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1542B7;">Website design</span><span style="font-size: 12px; line-height: 16px; color: #848895; white-space: nowrap;">2024</span></div>
+        <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: #262A28;">Online Baking Course Website</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5E6475;">An online baking course website with course listings, lessons, cart and blog.</p>
+      </div>
+    </a>
+    
+    
+    <p data-empty="" style="grid-column: 1 / -1; margin: 0; padding: 64px 0; text-align: center; font-size: 16px; line-height: 24px; color: #5E6475;" hidden="">No projects in this category yet. Check back soon.</p>
+    
     </div>
   </div>
 </div>
@@ -156,7 +184,7 @@ window.addEventListener('scroll',u,{passive:true});document.addEventListener('DO
   <div style="display: grid; grid-template-columns: 380px minmax(0, 1fr) minmax(0, 0.8fr); gap: 64px; align-items: start;">
     <div style="display: flex; flex-direction: column; align-items: flex-start;">
       <div style="position: relative; width: 320px; padding: 18px; border-radius: 28px; background: #FFFFFF; border: 2px solid #1542B7; box-shadow: 8px 8px 0 #1542B7; transform: rotate(-2deg);">
-        <img src="/assets/portrait.jpg" alt="Portrait of Lan Anh Nguyen" style="display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; background: #DCE4F7; object-fit: cover; object-position: 55% 30%;">
+        <img src="/assets/portrait.jpg" alt="Portrait of Lan Anh Nguyen" style="display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; background: #DCE4F7; object-fit: cover">
         <span style="position: absolute; left: -16px; top: -16px;"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="display: block; flex: none;"><path d="M12 1.5 C12.8 7.4 16.6 11.2 22.5 12 C16.6 12.8 12.8 16.6 12 22.5 C11.2 16.6 7.4 12.8 1.5 12 C7.4 11.2 11.2 7.4 12 1.5 Z" fill="#FFE94A"></path></svg></span><span style="position: absolute; right: -14px; top: 40px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="display: block; flex: none;"><path d="M12 1.5 C12.8 7.4 16.6 11.2 22.5 12 C16.6 12.8 12.8 16.6 12 22.5 C11.2 16.6 7.4 12.8 1.5 12 C7.4 11.2 11.2 7.4 12 1.5 Z" fill="#1542B7"></path></svg></span><span style="position: absolute; right: 30px; bottom: -18px;"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="display: block; flex: none;"><path d="M12 1.5 C12.8 7.4 16.6 11.2 22.5 12 C16.6 12.8 12.8 16.6 12 22.5 C11.2 16.6 7.4 12.8 1.5 12 C7.4 11.2 11.2 7.4 12 1.5 Z" fill="#FFE94A"></path></svg></span>
       </div>
       <section style="margin-top: 48px;" id="contact"><h2 style="margin: 0 0 18px; display: flex; align-items: center; gap: 12px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; color: #1542B7;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="display: block; flex: none;"><path d="M12 1.5 C12.8 7.4 16.6 11.2 22.5 12 C16.6 12.8 12.8 16.6 12 22.5 C11.2 16.6 7.4 12.8 1.5 12 C7.4 11.2 11.2 7.4 12 1.5 Z" fill="#F2C200"></path></svg>Contacts</h2><div style="margin-bottom: 16px;"><div style="font-size: 18px; line-height: 26px; font-weight: 600; color: #262A28;">Email</div><div style="font-size: 14px; line-height: 20px; color: #1542B7;"><a href="mailto:lananhnt412@gmail.com" style="color: #1542B7; text-decoration: none;">lananhnt412@gmail.com</a></div></div><div style="margin-bottom: 16px;"><div style="font-size: 18px; line-height: 26px; font-weight: 600; color: #262A28;">Phone</div><div style="font-size: 14px; line-height: 20px; color: #1542B7;"><a href="tel:+84387132428" style="color: #1542B7; text-decoration: none;">0387 132 428</a></div></div><div style="margin-bottom: 16px;"></div><div style="margin-bottom: 16px;"><div style="font-size: 18px; line-height: 26px; font-weight: 600; color: #262A28;">Behance</div><div style="font-size: 14px; line-height: 20px; color: #1542B7;"><a href="https://www.behance.net/lananhnguyenthi2" style="color: #1542B7; text-decoration: none;">behance.net/lananhnguyenthi2</a></div></div></section>
